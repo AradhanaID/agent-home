@@ -12,6 +12,7 @@ Frontend skills for AI coding agents, maintained against [Matt Pocock](https://g
 | [`structure`](skills/structure/SKILL.md) | **model** (auto) | File placement and naming — fires when creating or moving frontend files |
 | [`comments`](skills/comments/SKILL.md) | **model** (auto) | Comment rules — keep a why the code cannot show, delete what the line beneath already says |
 | [`design-system`](skills/design-system/SKILL.md) | **model** (auto) | Enforces UI preferences while styling: one font, spacing over borders, 80-20-10 color |
+| [`ui-taste`](skills/ui-taste/SKILL.md) | **model** (auto) | Anti-slop craft — name the stock moves, pick a direction, spend the accent once, kill the tells |
 | [`write-a-skill`](skills/write-a-skill/SKILL.md) | user (`/write-a-skill`) | Author or rework a skill: trigger, steps, leading words, the no-op test |
 
 ## Why the invocation split
@@ -19,6 +20,7 @@ Frontend skills for AI coding agents, maintained against [Matt Pocock](https://g
 - `plan`, `ship` and `remove-dead-code` are user-invoked (`disable-model-invocation: true`): zero always-on context load, the description is a human-facing one-liner (<100 chars). `/plan` in particular is run on purpose, before work starts — never as a side effect. `ship` pushes to a remote and opens a PR, which is never a side effect worth risking.
 - `structure` is model-invoked: its description is the always-loaded context pointer that lets the agent fire it autonomously at the moment a file is created or moved, exactly when placement knowledge pays.
 - `comments` is model-invoked for the same reason: the mistake it prevents — writing a comment that narrates the line beneath — happens while code is being typed, not when someone asks for a comment review.
+- `ui-taste` is model-invoked because slop is produced *while building*, one safe default at a time. Waiting for someone to ask for a taste review is waiting until after the page is already generic. `design-system` holds the standing rules; `ui-taste` supplies the direction and the catalogue those rules do not cover.
 
 ## Framework
 
