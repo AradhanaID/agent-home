@@ -11,7 +11,7 @@ Frontend skills for AI coding agents, maintained against [Matt Pocock](https://g
 | [`remove-dead-code`](skills/remove-dead-code/SKILL.md) | user (`/remove-dead-code`) | Prove frontend code unused, delete whole units in slices, verify per slice |
 | [`structure`](skills/structure/SKILL.md) | **model** (auto) | File placement and naming — fires when creating or moving frontend files |
 | [`comments`](skills/comments/SKILL.md) | **model** (auto) | Comment rules — keep a why the code cannot show, delete what the line beneath already says |
-| [`design-system`](skills/design-system/SKILL.md) | **model** (auto) | Enforces UI preferences while styling: one font, spacing over borders, 80-20-10 color |
+| [`design-system`](skills/design-system/SKILL.md) | **model** (auto) | Enforces UI preferences while styling: one font, spacing over faint borders, no black frames, 80-20-10 color |
 | [`ui-taste`](skills/ui-taste/SKILL.md) | **model** (auto) | Anti-slop craft — name the stock moves, pick a direction, spend the accent once, kill the tells |
 | [`write-a-skill`](skills/write-a-skill/SKILL.md) | user (`/write-a-skill`) | Author or rework a skill: trigger, steps, leading words, the no-op test |
 

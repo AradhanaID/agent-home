@@ -6,7 +6,7 @@ The project's UI preferences. This file is the single source of truth for style;
 
 1. **One font for the whole project.** No second family unless the user specifies the mix. Weight and size carry hierarchy; family does not.
 2. **No gradient text.** Text renders solid, one color.
-3. **Borders minimal.** Separate UI elements by spacing first; a border is the fallback when spacing cannot distinguish, not the default.
+3. **Borders faint and rare.** Separate elements by spacing first; a boundary is drawn only where space cannot carry it. A drawn boundary is a hairline — `0.5px` where the renderer honors it, `1px` otherwise — in a low-contrast neutral, roughly 8–12% ink over the surface (e.g. `rgb(0 0 0 / 0.08)`). Never pure `#000`, never 2px or heavier, never a shadow doing a border's job. Tone carries the restraint, not width, so the `1px` fallback on non-Retina screens still reads quiet. Form controls and focus indicators are the one exception: their boundary stays perceivable (about 3:1 against the adjacent surface), because that is an accessibility floor rather than decoration.
 4. **80–20–10 color.** 80% neutral, 20% secondary, 10% accent — measured per view. The accent is small and deliberate; if every button is accent, the balance is broken and the view is re-ordered.
 5. **No all-caps text** unless the user specifies. Emphasis comes from weight and tone, not capitals.
 6. **Responsive for mobile.** Every surface is built to a mobile width first and grows outward, not the reverse.

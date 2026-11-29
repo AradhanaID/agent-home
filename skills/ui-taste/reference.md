@@ -17,6 +17,7 @@ A screen carrying five or more of these reads as machine-made regardless of its 
 | **Card wall** | Every item in an identical bordered card, three or four across | Vary the rhythm: a lead item at full width, then a ruled list. Uniform cells are a table pretending not to be one |
 | **Everything a card** | Page sections, nav, and content all in rounded containers with shadows | Use the page edge. Reach for a container only when the content is genuinely detachable |
 | **Shadow as depth** | Every surface lifted with a blurred `0 4px 12px` shadow | One elevation, hard-edged, and only for things that actually float above the page |
+| **Black frame** | Sections, cards and inputs outlined in a hard `1px solid #000`, or near-black, so the page reads as a wireframe | Delete the frame; separate with space and let tone carry the rest. A boundary that must survive becomes a low-contrast hairline — spec in rule 3 of [design-system](../design-system/reference.md) |
 | **Symmetric hero** | Centered headline, centered subhead, two centered buttons, centered everything | Pick an axis. Left-aligned content against a real second column gives the eye somewhere to travel |
 | **Equal-radius everywhere** | Every corner `8px`, or worse `12px`, on buttons, cards, inputs, avatars alike | Radius is a decision per element class, not a global setting. Or make the corners square and mean it |
 
@@ -58,7 +59,7 @@ The positive constraints. Each one replaces a family of tells above.
 
 2. **Asymmetry over symmetry.** A symmetric grid is the default because it requires no judgment. Break it where the content justifies it: a lead item, a two-thirds/one-third split, a single wide band among ruled rows.
 
-3. **Space before containers.** Whitespace and rules separate content. A box is added when the content can genuinely move somewhere else. A page of nested boxes reads as a wireframe.
+3. **Space before containers.** Space first, a faint hairline second, a container last. A box is added when the content can genuinely move somewhere else. A page of nested boxes reads as a wireframe.
 
 4. **Two type sizes do most of the work.** Most pages need a display size for the one focal line, a body size, and a small size for labels. Four sizes is a system; seven is a shrug.
 

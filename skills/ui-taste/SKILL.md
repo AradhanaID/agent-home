@@ -18,7 +18,7 @@ One run takes a screen from generically competent to deliberately designed. Comp
 3. **Build hierarchy before surface.** Set the type scale, the measure, and the single focal point before touching color, icon, or border. Hierarchy is what the eye hits first; surface is how it is dressed.
    Done-when: the largest thing on screen is the thing the user came for, and you can name the second and third things.
 
-4. **Spend the accent once per view.** The accent goes to one job — the primary action, the active state, or the link color, not all three. Everything else earns its place with weight, space, or rule.
+4. **Spend the accent once per view.** The accent goes to one job — the primary action, the active state, or the link color, not all three. Everything else earns its place with weight, space, or a faint rule.
    Done-when: you can point to the one place the accent appears and say what job it does.
 
 5. **Kill the tell.** Render the screen and run the catalogue against it. Fix in one batch rather than one tell at a time, because slop arrives as a set.
