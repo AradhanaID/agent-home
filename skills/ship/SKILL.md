@@ -22,8 +22,8 @@ One run ships one unit of finished work: a branch, one commit, one pull request 
    Done-when: the body stands on its own to someone who cannot see the diff.
 6. **Push and open the PR.** Base is `dev` unless told otherwise. Body follows the [template in reference.md](reference.md) — What, How, Verification with the step-4 output, Not verified.
    Done-when: `gh pr create` returns a URL and `gh pr view` reports base `dev`.
-7. **Report the short version.** PR link, one line on what changed, and the honest gap: what was not verified and why.
-   Done-when: the report names a URL and at least one thing not verified — or states plainly that everything was.
+7. **Report the short version.** One line on what changed, then the honest gap: what was not verified and why. The PR closes the report as a linked number — `[PR#<number>](<url>)`, never a bare URL — and nothing follows it.
+   Done-when: the report names at least one thing not verified — or states plainly that everything was — and ends on `[PR#<number>](<url>)`.
 
 ## Reference
 
