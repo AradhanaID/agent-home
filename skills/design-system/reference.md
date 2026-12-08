@@ -5,7 +5,7 @@ The project's UI preferences. This file is the single source of truth for style;
 ## The rules
 
 1. **One font for the whole project.** No second family unless the user specifies the mix. Weight and size carry hierarchy; family does not.
-2. **No gradient text.** Text renders solid, one color.
+2. **No gradients.** Text renders solid, one color. Backgrounds are flat fills: no gradient washes, radial glows, faded hairline rules, or blurred translucent surfaces.
 3. **Borders minimal.** Separate UI elements by spacing first; a border is the fallback when spacing cannot distinguish, not the default.
 4. **80–20–10 color.** 80% neutral, 20% secondary, 10% accent — measured per view. The accent is small and deliberate; if every button is accent, the balance is broken and the view is re-ordered.
 5. **No all-caps text** unless the user specifies. Emphasis comes from weight and tone, not capitals.
