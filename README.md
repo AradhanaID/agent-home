@@ -27,6 +27,19 @@ Two kinds of content live here:
 
 Rules are attached automatically when a matching file is in context. Copy or link `rules/*.mdc` into a project's `.cursor/rules/` to use them there.
 
+## Installing globally
+
+`scripts/install-global.sh` makes both kinds available to every project on the machine, and is idempotent — re-run it after adding a skill or rule.
+
+- **Skills** are symlinked: `~/.cursor/skills` points at this repo's `skills/`, so edits take effect with no re-install.
+- **Rules** are copied into a local plugin at `~/.cursor/plugins/local/agent-home/rules/`, because the editor reads no global rule path: `~/.cursor/rules` is only loaded by self-hosted workers, and symlinks inside `plugins/local` are skipped unless they resolve within that folder.
+
+```bash
+./scripts/install-global.sh
+```
+
+Reload the Cursor window afterwards to pick up rule changes.
+
 ## Why the invocation split
 
 - `plan`, `ship` and `remove-dead-code` are user-invoked (`disable-model-invocation: true`): zero always-on context load, the description is a human-facing one-liner (<100 chars). `/plan` in particular is run on purpose, before work starts — never as a side effect. `ship` pushes to a remote and opens a PR, which is never a side effect worth risking.
