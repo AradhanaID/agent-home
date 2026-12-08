@@ -1,0 +1,5 @@
+{
+  "name": "agent-home",
+  "description": "Standing rules from the agent-home repo, applied to every project on this machine",
+  "version": "0.1.0"
+}
