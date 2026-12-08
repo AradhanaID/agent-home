@@ -15,22 +15,23 @@ Two kinds of content live here:
 | [`ship`](skills/ship/SKILL.md) | user (`/ship`) | Commit finished work on a branch and open a PR against dev: verify, why-first message, honest gaps |
 | [`remove-dead-code`](skills/remove-dead-code/SKILL.md) | user (`/remove-dead-code`) | Prove frontend code unused, delete whole units in slices, verify per slice |
 | [`structure`](skills/structure/SKILL.md) | **model** (auto) | File placement and naming — fires when creating or moving frontend files |
-| [`design-system`](skills/design-system/SKILL.md) | **model** (auto) | Enforces UI preferences while styling: one font, spacing over borders, 80-20-10 color |
+| [`design-system`](skills/design-system/SKILL.md) | **model** (auto) | Enforces UI preferences while styling: one font, spacing over faint borders, no black frames, 80-20-10 color |
+| [`ui-taste`](skills/ui-taste/SKILL.md) | **model** (auto) | Anti-slop craft — name the stock moves, pick a direction, spend the accent once, kill the tells |
 | [`write-a-skill`](skills/write-a-skill/SKILL.md) | user (`/write-a-skill`) | Author or rework a skill: trigger, steps, leading words, the no-op test |
 
 ## Rules
 
 | Rule | Applies to | For |
 |---|---|---|
-| [`comments`](rules/comments.mdc) | code files (`**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.jsx`, `**/*.py`, `**/*.go`, `**/*.java`, `**/*.rs`, `**/*.kt`, `**/*.php`, `**/*.yml`, `**/*.yaml`) | Keep a why the code cannot show, delete what the line beneath already says |
+| [`comments`](rules/comments.mdc) | code files (`**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.jsx`, `**/*.py`, `**/*.go`, `**/*.java`, `**/*.rs`, `**/*.kt`, `**/*.php`, `**/*.yml`, `**/*.yaml`) | A comment earns its line by carrying a why the code cannot show; narration, tombstones and apologies never survive |
 
 Rules are attached automatically when a matching file is in context. Copy or link `rules/*.mdc` into a project's `.cursor/rules/` to use them there.
 
 ## Why the invocation split
 
 - `plan`, `ship` and `remove-dead-code` are user-invoked (`disable-model-invocation: true`): zero always-on context load, the description is a human-facing one-liner (<100 chars). `/plan` in particular is run on purpose, before work starts — never as a side effect. `ship` pushes to a remote and opens a PR, which is never a side effect worth risking.
-- `structure` and `design-system` are model-invoked: their descriptions are the always-loaded context pointers that let the agent fire them autonomously at the moment placement or styling knowledge pays.
-- `comments` is a rule, not a skill: the mistake it prevents — writing a comment that narrates the line beneath — happens while code is being typed, so it needs no steps, no invocation decision, and no context load until a code file is open.
+- `structure`, `design-system` and `ui-taste` are model-invoked: their descriptions are the always-loaded context pointers that let the agent fire them autonomously at the moment placement, styling, or taste knowledge pays. `ui-taste` in particular cannot wait to be asked — slop is produced *while building*, one safe default at a time, so waiting for a taste review is waiting until after the page is already generic. `design-system` holds the standing rules; `ui-taste` supplies the direction and the catalogue those rules do not cover.
+- `comments` is a rule, not a skill: the mistake it prevents — writing a comment that narrates the line beneath — happens while code is being typed, and at that moment no comment exists yet for a "writing comments" trigger to match. A file-scoped rule fires on the file being open, needs no steps, no invocation decision, and no context load until a code file is in context.
 
 ## Framework
 

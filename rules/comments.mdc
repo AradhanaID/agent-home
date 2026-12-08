@@ -1,5 +1,5 @@
 ---
-description: Comment rules - keep a why the code cannot show, delete what the line beneath already says.
+description: Comment rules - a comment earns its line by carrying a why the code cannot show; narration, tombstones and apologies never survive.
 globs: **/*.ts, **/*.tsx, **/*.js, **/*.jsx, **/*.py, **/*.go, **/*.java, **/*.rs, **/*.kt, **/*.php, **/*.yml, **/*.yaml
 alwaysApply: false
 ---
@@ -8,7 +8,7 @@ alwaysApply: false
 
 The default is fewer. A comment earns its line only by carrying knowledge the code cannot; everything that restates, narrates, or remembers is deleted on sight.
 
-## The four jobs
+## Keep or delete
 
 | Job | Question it answers | Verdict |
 |---|---|---|
@@ -24,10 +24,10 @@ The line between a *why* and a *narration* is whether the line beneath already s
 ## The pass
 
 1. **Name the job.** File every comment under one of the six jobs above.
-2. **Run the no-op test.** Delete it and ask what breaks. Nothing breaks — narration, tombstones, apologies, and commented-out code never survive.
+2. **Run the no-op test.** Delete it and ask what breaks — before writing one as well as after. A comment that would break nothing is never typed. Narration, tombstones, apologies, and commented-out code never survive.
 3. **Keep the why whole.** A survivor names the failure it prevents or the constraint it obeys, in one line, present tense. It never restates a type, a name, or a history of the code.
 4. **Move long-form out.** A header taller than two lines, a ported-from note, or a tour of an algorithm belongs in module docs or the repo rule file, not above a function. No function carries a header taller than its signature.
-5. **Read the diff as the reader.** Scan the added lines before declaring done: no comment an editor would skip past, none repeating its neighbor.
+5. **Read the diff as the reader.** Scan the added lines before declaring done — new code included, not only pruned code: no comment an editor would skip past, none repeating its neighbor.
 
 ## Language
 
