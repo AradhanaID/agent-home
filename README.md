@@ -34,7 +34,9 @@ Rules with `alwaysApply: true` load in every session; file-scoped rules attach a
 `scripts/install-global.sh` makes both kinds available to every project on the machine, and is idempotent — re-run it after adding a skill or rule.
 
 - **Skills** are symlinked: `~/.cursor/skills` points at this repo's `skills/`, so edits take effect with no re-install.
-- **Rules** are copied into a local plugin at `~/.cursor/plugins/local/agent-home/rules/`, because the editor reads no global rule path: `~/.cursor/rules` is only loaded by self-hosted workers, and symlinks inside `plugins/local` are skipped unless they resolve within that folder.
+- **Rules** are copied as real files into two locations:
+  - `~/.cursor/rules/` — inherited automatically by every project under `$HOME` via Cursor's parent-directory `.cursor/rules/` walk (works even on Enterprise accounts where local plugin imports are disabled).
+  - `~/.cursor/plugins/local/agent-home/rules/` — local plugin copy for setups where local plugin imports are enabled and for workspaces outside `$HOME`.
 
 ```bash
 ./scripts/install-global.sh
