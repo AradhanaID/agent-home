@@ -1,0 +1,33 @@
+---
+description: Ban useEffect in React components and hooks; use direct alternatives or ask first.
+alwaysApply: true
+---
+
+# No `useEffect`
+
+Never import or call `useEffect` or `React.useEffect` in components or custom hooks.
+
+## Use Instead
+
+- **Derived values**: compute during render (use `useMemo` only when the calculation is genuinely expensive).
+- **User actions and side effects**: run directly inside event handlers (`onClick`, `onSubmit`, `onChange`).
+- **Resetting state when a prop or ID changes**: pass a `key` prop to the child component.
+- **Server data fetching**: use the project's data-fetching layer (TanStack Query, SWR, route loaders, or Server Components).
+- **External store subscriptions**: use `useSyncExternalStore`.
+
+## Escape Hatch
+
+If synchronizing with an external non-React system (such as an imperative browser API or third-party DOM widget) has no clean alternative, stop and ask the user before introducing `useEffect`.
+
+## Example
+
+```tsx
+function PriceSummary({ items }: { items: Item[] }) {
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+  return <span>{total}</span>;
+}
+
+function ProfilePanel({ userId }: { userId: string }) {
+  return <ProfileForm key={userId} userId={userId} />;
+}
+```

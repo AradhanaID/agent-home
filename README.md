@@ -5,12 +5,13 @@ The home for AI coding-agent skills and rules, maintained against [Matt Pocock](
 Two kinds of content live here:
 
 - **`skills/`** — procedures the agent runs. Each is a `SKILL.md` with steps and explicit done-conditions, plus a `reference.md` for material only some passes need.
-- **`rules/`** — standing constraints attached to files. Each is an `.mdc` file with `description` / `globs` / `alwaysApply` frontmatter, scoped by file pattern rather than invoked.
+- **`rules/`** — standing constraints that load automatically. Each is an `.mdc` file with `description` / `alwaysApply` (or `globs`) frontmatter, applied without manual invocation.
 
 ## Skills
 
 | Skill | Invoked | For |
 |---|---|---|
+| [`develop`](skills/develop/SKILL.md) | user (`/develop`) | Develop a feature end-to-end: plan scope, confirm, minimal diff, feature tests, subagent review, build |
 | [`plan`](skills/plan/SKILL.md) | user (`/plan`) | Plan frontend work before code: outcome, vertical slices, seams, acceptance checks |
 | [`ship`](skills/ship/SKILL.md) | user (`/ship`) | Commit finished work on a branch and open a PR against dev: verify, why-first message, honest gaps |
 | [`remove-dead-code`](skills/remove-dead-code/SKILL.md) | user (`/remove-dead-code`) | Prove frontend code unused, delete whole units in slices, verify per slice |
@@ -23,9 +24,10 @@ Two kinds of content live here:
 
 | Rule | Applies to | For |
 |---|---|---|
-| [`comments`](rules/comments.mdc) | code files (`**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.jsx`, `**/*.py`, `**/*.go`, `**/*.java`, `**/*.rs`, `**/*.kt`, `**/*.php`, `**/*.yml`, `**/*.yaml`) | A comment earns its line by carrying a why the code cannot show; narration, tombstones and apologies never survive |
+| [`comments`](rules/comments.mdc) | always (`alwaysApply: true`) | Strictly ban comments in code; express intent in code and ask first if a tool directive is unavoidable |
+| [`no-use-effect`](rules/no-use-effect.mdc) | always (`alwaysApply: true`) | Ban `useEffect` in React components and hooks; use direct alternatives or ask first if unavoidable |
 
-Rules are attached automatically when a matching file is in context. Copy or link `rules/*.mdc` into a project's `.cursor/rules/` to use them there.
+Rules with `alwaysApply: true` load in every session; file-scoped rules attach automatically when a matching file is in context. Copy or link `rules/*.mdc` into a project's `.cursor/rules/` to use them per-project.
 
 ## Installing globally
 
@@ -42,9 +44,9 @@ Reload the Cursor window afterwards to pick up rule changes.
 
 ## Why the invocation split
 
-- `plan`, `ship` and `remove-dead-code` are user-invoked (`disable-model-invocation: true`): zero always-on context load, the description is a human-facing one-liner (<100 chars). `/plan` in particular is run on purpose, before work starts — never as a side effect. `ship` pushes to a remote and opens a PR, which is never a side effect worth risking.
+- `develop`, `plan`, `ship` and `remove-dead-code` are user-invoked (`disable-model-invocation: true`): zero always-on context load, the description is a human-facing one-liner (<100 chars). `/develop` and `/plan` are run on purpose before work starts — never as a side effect. `ship` pushes to a remote and opens a PR, which is never a side effect worth risking.
 - `structure`, `design-system` and `ui-taste` are model-invoked: their descriptions are the always-loaded context pointers that let the agent fire them autonomously at the moment placement, styling, or taste knowledge pays. `ui-taste` in particular cannot wait to be asked — slop is produced *while building*, one safe default at a time, so waiting for a taste review is waiting until after the page is already generic. `design-system` holds the standing rules; `ui-taste` supplies the direction and the catalogue those rules do not cover.
-- `comments` is a rule, not a skill: the mistake it prevents — writing a comment that narrates the line beneath — happens while code is being typed, and at that moment no comment exists yet for a "writing comments" trigger to match. A file-scoped rule fires on the file being open, needs no steps, no invocation decision, and no context load until a code file is in context.
+- `comments` and `no-use-effect` are `alwaysApply: true` rules, not skills: the mistakes they prevent happen inline while code is being written or created, before any trigger could fire. Always-on rules load in every session with no steps and no invocation decision.
 
 ## Framework
 
