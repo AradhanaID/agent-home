@@ -11,7 +11,7 @@ Two kinds of content live here:
 
 | Skill | Invoked | For |
 |---|---|---|
-| [`develop`](skills/develop/SKILL.md) | user (`/develop`) | Develop a feature end-to-end: plan scope, confirm, minimal diff, feature tests, subagent review, build |
+| [`develop`](skills/develop/SKILL.md) | user (`/develop`) | Develop a feature, bug fix, or refactor - shape, confirm, minimal diff, tests, review, proof |
 | [`plan`](skills/plan/SKILL.md) | user (`/plan`) | Plan frontend work before code: outcome, vertical slices, seams, acceptance checks |
 | [`ship`](skills/ship/SKILL.md) | user (`/ship`) | Commit finished work on a branch and open a PR against dev: verify, why-first message, honest gaps |
 | [`remove-dead-code`](skills/remove-dead-code/SKILL.md) | user (`/remove-dead-code`) | Prove frontend code unused, delete whole units in slices, verify per slice |
